@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Matches & Differs Tool</title>
+
+
+  <style>
+    body{
+      background:#0f172a;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+      padding:20px;
+    }
+
+
+    .box{
+      background:#1e293b;
+      padding:20px;
+      border-radius:15px;
+      width:320px;
+      margin:auto;
+      box-shadow:0 0 15px rgba(0,0,0,0.5);
+    }
+
+
+    .digit{
+      font-size:70px;
+      margin:20px 0;
+      font-weight:bold;
+    }
+
+
+    .signal{
+      font-size:28px;
+      font-weight:bold;
+      padding:10px;
+      border-radius:10px;
+    }
+
+
+    .match{
+      background:green;
+    }
+
+
+    .differ{
+      background:red;
+    }
+
+
+    .history{
+      margin-top:20px;
+      font-size:22px;
+      letter-spacing:5px;
+    }
+  </style>
+</head>
+
+
+<body>
+
+
+<div class="box">
+  <h1>Matches & Differs</h1>
+
+
+  <div class="digit" id="digit">0</div>
+
+
+  <div class="signal differ" id="signal">
+    WAITING...
+  </div>
+
+
+  <div class="history" id="history"></div>
+</div>
+
+
+<script>
+
+
+let lastDigit = null;
+let history = [];
+
+
+function generateDigit(){
+
+
+  let digit = Math.floor(Math.random() * 10);
+
+
+  document.getElementById("digit").innerText = digit;
+
+
+  history.unshift(digit);
+
+
+  if(history.length > 12){
+    history.pop();
+  }
+
+
+  document.getElementById("history").innerText =
+    history.join(" ");
+
+
+  let signalBox = document.getElementById("signal");
+
+
+  if(lastDigit !== null){
+
+
+    if(digit === lastDigit){
+      signalBox.innerText = "MATCH";
+      signalBox.className = "signal match";
+    } else {
+      signalBox.innerText = "DIFFER";
+      signalBox.className = "signal differ";
+    }
+
+
+  }
+
+
+  lastDigit = digit;
+}
+
+
+setInterval(generateDigit,1000);
+
+
+</script>
+
+
+</body>
+</html>
